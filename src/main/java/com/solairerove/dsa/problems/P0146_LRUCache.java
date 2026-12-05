@@ -7,10 +7,14 @@ import java.util.Map;
 public class P0146_LRUCache {
 
     private static class Node {
-        int key;
-        int val;
-        Node prev;
-        Node next;
+        private int key;
+        private int val;
+        private Node next;
+        private Node prev;
+
+        Node() {
+
+        }
 
         Node(int key, int val) {
             this.key = key;
@@ -18,33 +22,19 @@ public class P0146_LRUCache {
         }
     }
 
-    private final int capacity;
-    private final Map<Integer, Node> cache;
     private final Node head;
     private final Node tail;
+    private final int capacity;
+    private final Map<Integer, Node> cache;
 
     public P0146_LRUCache(int capacity) {
+        head = new Node();
+        tail = new Node();
+        head.next = tail;
+        tail.prev = head;
+
         this.capacity = capacity;
         this.cache = new HashMap<>();
-        this.head = new Node(-1, -1);
-        this.tail = new Node(-1, -1);
-
-        this.head.next = tail;
-        this.tail.prev = head;
-    }
-
-    private void remove(Node node) {
-        Node prev = node.prev;
-        Node next = node.next;
-        prev.next = next;
-        next.prev = prev;
-    }
-
-    private void insertAtHead(Node node) {
-        node.prev = head;
-        node.next = head.next;
-        head.next.prev = node;
-        head.next = node;
     }
 
     // time O(1), space O(1)
@@ -64,9 +54,9 @@ public class P0146_LRUCache {
     public void put(int key, int value) {
         Node node = cache.get(key);
         if (node != null) {
-            node.val = value;
             remove(node);
             insertAtHead(node);
+            node.val = value;
 
             return;
         }
@@ -76,10 +66,30 @@ public class P0146_LRUCache {
         insertAtHead(node);
 
         if (cache.size() > capacity) {
-            Node lru = tail.prev;
-            remove(lru);
+            Node lru = removeFromTail();
             cache.remove(lru.key);
         }
+    }
+
+    private void insertAtHead(Node node) {
+        node.prev = head;
+        node.next = head.next;
+        head.next.prev = node;
+        head.next = node;
+    }
+
+    private void remove(Node node) {
+        Node prev = node.prev;
+        Node next = node.next;
+        prev.next = next;
+        next.prev = prev;
+    }
+
+    private Node removeFromTail() {
+        Node lru = tail.prev;
+        remove(lru);
+
+        return lru;
     }
 
     public static class LRUCacheLinkedHashMap {

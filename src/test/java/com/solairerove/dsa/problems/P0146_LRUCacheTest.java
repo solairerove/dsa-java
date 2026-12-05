@@ -40,6 +40,21 @@ class P0146_LRUCacheTest {
     }
 
     @Test
+    void reinsertingEvictedKeyStoresNewValue() {
+        P0146_LRUCache cache = new P0146_LRUCache(2);
+
+        cache.put(1, 10);
+        cache.put(2, 20);
+        cache.put(3, 30);
+        assertEquals(-1, cache.get(1));
+
+        cache.put(1, 100);
+        assertEquals(-1, cache.get(2));
+        assertEquals(30, cache.get(3));
+        assertEquals(100, cache.get(1));
+    }
+
+    @Test
     void putExistingKeyUpdatesValueWithoutEviction() {
         P0146_LRUCache cache = new P0146_LRUCache(2);
 
