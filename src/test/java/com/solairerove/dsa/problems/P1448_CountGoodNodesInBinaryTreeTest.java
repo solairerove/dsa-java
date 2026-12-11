@@ -35,4 +35,32 @@ class P1448_CountGoodNodesInBinaryTreeTest {
 
         assertEquals(2, P1448_CountGoodNodesInBinaryTree.goodNodes(root));
     }
+
+    @Test
+    void singleNodeBfs() {
+        assertEquals(1, P1448_CountGoodNodesInBinaryTree.goodNodesBfs(new TreeNode(1)));
+    }
+
+    @Test
+    void mixedTreeBfs() {
+        TreeNode root = new TreeNode(3,
+                new TreeNode(1, new TreeNode(3), null),
+                new TreeNode(4, new TreeNode(1), new TreeNode(5)));
+
+        assertEquals(4, P1448_CountGoodNodesInBinaryTree.goodNodesBfs(root));
+    }
+
+    @Test
+    void rootIsMaxBfs() {
+        TreeNode root = new TreeNode(3, new TreeNode(3, new TreeNode(4), new TreeNode(2)), null);
+
+        assertEquals(3, P1448_CountGoodNodesInBinaryTree.goodNodesBfs(root));
+    }
+
+    @Test
+    void negativeValuesBfs() {
+        TreeNode root = new TreeNode(-1, new TreeNode(-2), new TreeNode(0));
+
+        assertEquals(2, P1448_CountGoodNodesInBinaryTree.goodNodesBfs(root));
+    }
 }
