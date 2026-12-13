@@ -16,4 +16,23 @@ public class P1768_MergeStringsAlternately {
 
         return sb.toString();
     }
+
+    // time O(n + m), space O(n + m)
+    public static String mergeAlternatelyArray(String word1, String word2) {
+        int m = word1.length();
+        int n = word2.length();
+        char[] arr = new char[m + n];
+        int idx = 0;
+        for (int i = 0; i < Math.max(m, n); i++) {
+            if (i < m) {
+                arr[idx++] = word1.charAt(i);
+            }
+
+            if (i < n) {
+                arr[idx++] = word2.charAt(i);
+            }
+        }
+
+        return String.valueOf(arr);
+    }
 }
