@@ -27,4 +27,35 @@ public class P0230_KthSmallestElementInABST {
         arr.add(node.val);
         dfs(node.right, arr, k);
     }
+
+    // time O(n), space O(1)
+    public static int kthSmallestMorris(TreeNode root, int k) {
+        TreeNode curr = root;
+        while (curr != null) {
+            if (curr.left == null) {
+                if (--k == 0) {
+                    return curr.val;
+                }
+                curr = curr.right;
+            } else {
+                TreeNode pred = curr.left;
+                while (pred.right != null && pred.right != curr) {
+                    pred = pred.right;
+                }
+
+                if (pred.right == null) {
+                    pred.right = curr;
+                    curr = curr.left;
+                } else {
+                    pred.right = null;
+                    if (--k == 0) {
+                        return curr.val;
+                    }
+                    curr = curr.right;
+                }
+            }
+        }
+
+        return -1;
+    }
 }
