@@ -2,38 +2,33 @@ package com.solairerove.dsa.problems;
 
 import com.solairerove.dsa.common.TreeNode;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class P0105_ConstructBinaryTreeFromPreorderAndInorderTraversal {
 
     private static int preIdx;
-    private static final Map<Integer, Integer> inorderIndex = new HashMap<>();
+    private static int inIdx;
 
     // time O(n), space O(n)
     public static TreeNode buildTree(int[] preorder, int[] inorder) {
         preIdx = 0;
-        inorderIndex.clear();
+        inIdx = 0;
 
-        int n = inorder.length;
-        for (int i = 0; i < n; i++) {
-            inorderIndex.put(inorder[i], i);
-        }
-
-        return dfs(preorder, 0, n - 1);
+        return dfs(preorder, inorder, Integer.MAX_VALUE);
     }
 
-    private static TreeNode dfs(int[] preorder, int l, int r) {
-        if (l > r) {
+    private static TreeNode dfs(int[] preorder, int[] inorder, int limit) {
+        if (preIdx == preorder.length) {
             return null;
         }
 
-        int rootVal = preorder[preIdx++];
-        TreeNode root = new TreeNode(rootVal);
+        if (inorder[inIdx] == limit) {
+            inIdx++;
 
-        int mid = inorderIndex.get(rootVal);
-        root.left = dfs(preorder, l, mid - 1);
-        root.right = dfs(preorder, mid + 1, r);
+            return null;
+        }
+
+        TreeNode root = new TreeNode(preorder[preIdx++]);
+        root.left = dfs(preorder, inorder, root.val);
+        root.right = dfs(preorder, inorder, limit);
 
         return root;
     }
