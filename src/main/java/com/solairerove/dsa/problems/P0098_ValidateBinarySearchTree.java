@@ -12,16 +12,16 @@ public class P0098_ValidateBinarySearchTree {
         return dfs(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
-    private static boolean dfs(TreeNode node, long left, long right) {
+    private static boolean dfs(TreeNode node, long min, long max) {
         if (node == null) {
             return true;
         }
 
-        if (!(node.val > left && node.val < right)) {
+        if (node.val <= min || node.val >= max) {
             return false;
         }
 
-        return dfs(node.left, left, node.val) && dfs(node.right, node.val, right);
+        return dfs(node.left, min, node.val) && dfs(node.right, node.val, max);
     }
 
     private record Info(TreeNode node, Long left, Long right) {
