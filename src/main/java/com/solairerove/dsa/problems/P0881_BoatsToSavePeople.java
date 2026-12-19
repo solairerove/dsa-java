@@ -19,24 +19,21 @@ public class P0881_BoatsToSavePeople {
         return res;
     }
 
-    // time O(n + m), space O(m), m = max weight
+    // time O(n + limit), space O(limit)
     public static int numRescueBoatsCountingSort(int[] people, int limit) {
-        int max = 0;
-        for (int p : people) if (p > max) max = p;
-
-        int[] cnt = new int[max + 1];
-        for (int p : people) cnt[p]++;
-
-        int n = people.length;
-        int i = 0, j = 1;
-        while (i < n) {
-            while (cnt[j] == 0) j++;
-
-            people[i++] = j;
-            cnt[j]--;
+        int[] cnt = new int[limit + 1];
+        for (int p : people) {
+            cnt[p]++;
         }
 
-        int res = 0, l = 0, r = n - 1;
+        int i = 0;
+        for (int j = 0; j < cnt.length; j++) {
+            while (cnt[j]-- > 0) {
+                people[i++] = j;
+            }
+        }
+
+        int res = 0, l = 0, r = people.length - 1;
         while (l <= r) {
             if (people[l] + people[r] <= limit) l++;
             r--;
