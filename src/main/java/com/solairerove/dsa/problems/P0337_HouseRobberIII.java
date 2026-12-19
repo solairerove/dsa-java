@@ -34,4 +34,25 @@ public class P0337_HouseRobberIII {
 
         return res;
     }
+
+    // time O(n), space O(h)
+    public static int robPair(TreeNode root) {
+        int[] res = dfsPair(root);
+
+        return Math.max(res[0], res[1]);
+    }
+
+    private static int[] dfsPair(TreeNode node) {
+        if (node == null) {
+            return new int[]{0, 0};
+        }
+
+        int[] left = dfsPair(node.left);
+        int[] right = dfsPair(node.right);
+
+        int rob = node.val + left[1] + right[1];
+        int notRob = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
+
+        return new int[]{rob, notRob};
+    }
 }
