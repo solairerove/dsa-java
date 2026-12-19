@@ -38,16 +38,16 @@ public class P0230_KthSmallestElementInABST {
                 }
                 curr = curr.right;
             } else {
-                TreeNode pred = curr.left;
-                while (pred.right != null && pred.right != curr) {
-                    pred = pred.right;
+                TreeNode prev = curr.left;
+                while (prev.right != null && prev.right != curr) {
+                    prev = prev.right;
                 }
 
-                if (pred.right == null) {
-                    pred.right = curr;
+                if (prev.right == null) {
+                    prev.right = curr;
                     curr = curr.left;
                 } else {
-                    pred.right = null;
+                    prev.right = null;
                     if (--k == 0) {
                         return curr.val;
                     }
