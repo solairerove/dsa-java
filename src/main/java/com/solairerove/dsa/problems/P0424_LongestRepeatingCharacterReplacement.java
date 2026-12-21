@@ -7,21 +7,18 @@ public class P0424_LongestRepeatingCharacterReplacement {
 
     // time O(n), space O(1)
     public static int characterReplacement(String s, int k) {
-        int[] freq = new int[26];
-        int l = 0, r = 0;
-        int res = 0, maxFreq = 0;
-        while (r < s.length()) {
-            int idx = s.charAt(r) - 'A';
-            freq[idx]++;
-            maxFreq = Math.max(maxFreq, freq[idx]);
+        int[] cnt = new int[26];
+        int l = 0;
+        int maxF = 0;
+        for (int r = 0; r < s.length(); r++) {
+            maxF = Math.max(maxF, ++cnt[s.charAt(r) - 'A']);
 
-            while ((r - l + 1) - maxFreq > k) freq[s.charAt(l++) - 'A']--;
-            res = Math.max(res, r - l + 1);
-
-            r++;
+            while ((r - l + 1) - maxF > k) {
+                cnt[s.charAt(l++) - 'A']--;
+            }
         }
 
-        return res;
+        return s.length() - l;
     }
 
     // time O(n), space O(n)
