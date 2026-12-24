@@ -7,36 +7,37 @@ public class P0084_LargestRectangleInHistogram {
 
     // time O(n), space O(n)
     public static int largestRectangleArea(int[] heights) {
-        Deque<Integer> dq = new ArrayDeque<>();
-        dq.push(-1);
-
         int n = heights.length;
-        int maxArea = 0;
+        Deque<int[]> dq = new ArrayDeque<>();
+        dq.push(new int[] {-1, -1});
+        int res = 0;
         for (int i = 0; i <= n; i++) {
-            int currentHeight = i == n ? 0 : heights[i];
-            while (dq.peek() != -1 && heights[dq.peek()] >= currentHeight) {
-                int height = heights[dq.pop()];
-                int width = i - dq.peek() - 1;
-                maxArea = Math.max(maxArea, height * width);
+            int h = i == n ? 0 : heights[i];
+            while (h < dq.peek()[0]) {
+                int height = dq.pop()[0];
+                int width = i - dq.peek()[1] - 1;
+                res = Math.max(res, height * width);
             }
-
-            dq.push(i);
+            dq.push(new int[] {h, i});
         }
 
-        return maxArea;
+        return res;
     }
 
     // time O(n), space O(n)
     public static int largestRectangleAreaArray(int[] heights) {
         int n = heights.length;
-        int[] stack = new int[n + 1];
-        int top = -1, res = 0;
-        for (int i = 0; i < n + 1; i++) {
-            int curr = i == n ? 0 : heights[i];
-            while (top >= 0 && heights[stack[top]] > curr) {
+        int[] stack = new int[n + 2];
+        int top = 0;
+        stack[0] = -1;
+
+        int res = 0;
+        for (int i = 0; i <= n; i++) {
+            int h = i == n ? 0 : heights[i];
+            while (top > 0 && heights[stack[top]] >= h) {
                 int height = heights[stack[top--]];
-                int width = top < 0 ? -1 : stack[top];
-                res = Math.max(res, height * (i - width - 1));
+                int width = i - stack[top] - 1;
+                res = Math.max(res, height * width);
             }
             stack[++top] = i;
         }
